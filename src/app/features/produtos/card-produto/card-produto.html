@@ -1,0 +1,56 @@
+<article class="card" [class.promo]="produto().promo">
+    <img class="thumb" [src]="produto().imageURL" [alt]="produto().nome">
+    <div class="conteudo">
+        <header class="cabecalho">
+            <h3 class="titulo">{{produto().nome | truncar:40:false:'' }}</h3>
+            @switch(produto().estado){
+                @case('novo'){
+                    <span class="selo novo">Novo</span>
+                }
+
+                @case('esgotado'){
+                    <span class="selo esgotado">Esgotado</span>
+                }
+
+                @case('usado'){
+                    <span class="selo usado">Usado</span>
+                }
+            }
+            
+            @if(produto().promo){
+                <span class="selo promo">Aproveite</span>
+            }
+        </header>
+
+        <p class="desc">{{produto().descricao | truncar:10:false:'' }}</p>
+
+        <div class="preco-container">
+            <div class="preco-group">
+                @if (produto().promo) {
+                    <span class="preco desconto">
+                        {{produto().preco | desconto:10 | currency: 'BRL' : 'symbol': '1.2-2'}}
+                    </span>
+                    <span class="preco original">
+                        {{produto().preco | currency: 'BRL' : 'symbol': '1.2-2'}}
+                    </span>
+                }
+                @else {
+                    <span class="preco">{{produto().preco | currency: 'BRL' : 'symbol': '1.2-2'}}</span>
+                }
+                <app-quantidade-controle [(contador)]="qtde"></app-quantidade-controle>
+            </div>
+        </div>
+
+        <!--<div class="linhapreco">
+            <span class="preco">{{produto().preco | currency: 'BRL' : 'symbol': '1.2-2'}}</span>
+            <app-quantidade-controle [(contador)]="qtde"></app-quantidade-controle>
+        </div>-->
+
+        <div class="acoes">
+            <button class="btn ghost" (click)="onView()">Detalhes</button>
+            @if(qtde() > 0 && produto().estado != "esgotado"){
+                <button class="btn primary" (click)="onAdd()">Adicionar</button>
+            }
+        </div>
+    </div>
+</article>
